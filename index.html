@@ -6,8 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <style>
         :root {
+            --page-bg: #0b0d1f;
+            --glow-1: rgba(122, 92, 255, 0.20);
+            --glow-2: rgba(64, 156, 255, 0.16);
+            --glow-3: rgba(196, 113, 237, 0.13);
+            --bg-1: #151033;
+            --bg-2: #0b0d1f;
             --panel: rgba(255, 255, 255, 0.055);
             --panel-2: rgba(255, 255, 255, 0.09);
+            --soft-bg: rgba(255, 255, 255, 0.04);
+            --soft-bg-2: rgba(255, 255, 255, 0.02);
+            --chip-bg: rgba(255, 255, 255, 0.10);
             --line: rgba(255, 255, 255, 0.11);
             --line-hover: rgba(255, 255, 255, 0.22);
             --ink: #eef0ff;
@@ -16,10 +25,108 @@
             --blue: #6aa8ff;
             --violet: #9b7bff;
             --green: #42d392;
+            --btn-2: #4f7bff;
+            --btn-shadow: rgba(92, 110, 255, 0.34);
+            --link: #7cc0ff;
+            --link-line: rgba(124, 192, 255, 0.45);
+            --link-hover: #a9d8ff;
+            --focus: rgba(106, 168, 255, 0.18);
+            --thumb: rgba(255, 255, 255, 0.16);
+            --active-bg: rgba(106, 168, 255, 0.16);
+            --copied-bg: rgba(66, 211, 146, 0.10);
+            --copied-line: rgba(66, 211, 146, 0.42);
+            --empty-bg: rgba(255, 255, 255, 0.025);
+            --empty-line: rgba(255, 255, 255, 0.06);
+            --glow: rgba(155, 123, 255, 0.35);
+            --glow-strong: rgba(155, 123, 255, 0.60);
+            --flow: linear-gradient(90deg, #ff6b8a, #b07cff, #57c8ff, #ff9a6b, #ff6b8a);
+            --shadow: rgba(0, 0, 0, 0.28);
+            --inset-hi: rgba(255, 255, 255, 0.07);
+            --footer: #8a99b0;
+        }
+
+        html[data-theme="morning"] {
+            --page-bg: #fff6ee;
+            --glow-1: rgba(255, 167, 92, 0.22);
+            --glow-2: rgba(255, 214, 128, 0.25);
+            --glow-3: rgba(255, 139, 160, 0.14);
+            --bg-1: #fff9f2;
+            --bg-2: #fff1e6;
+            --panel: rgba(255, 255, 255, 0.72);
+            --panel-2: rgba(255, 255, 255, 0.92);
+            --soft-bg: rgba(255, 255, 255, 0.6);
+            --soft-bg-2: rgba(255, 255, 255, 0.42);
+            --chip-bg: rgba(224, 122, 63, 0.10);
+            --line: rgba(180, 110, 60, 0.18);
+            --line-hover: rgba(180, 110, 60, 0.34);
+            --ink: #3d2b1f;
+            --ink-2: #7a5c46;
+            --ink-3: #a08a78;
+            --blue: #d96a2c;
+            --violet: #d9568a;
+            --green: #2e9e6b;
+            --btn-2: #f0a04b;
+            --btn-shadow: rgba(224, 122, 63, 0.28);
+            --link: #b8501a;
+            --link-line: rgba(184, 80, 26, 0.45);
+            --link-hover: #d96a2c;
+            --focus: rgba(224, 122, 63, 0.20);
+            --thumb: rgba(180, 110, 60, 0.28);
+            --active-bg: rgba(224, 122, 63, 0.14);
+            --copied-bg: rgba(46, 158, 107, 0.13);
+            --copied-line: rgba(46, 158, 107, 0.42);
+            --empty-bg: rgba(180, 110, 60, 0.05);
+            --empty-line: rgba(180, 110, 60, 0.14);
+            --glow: rgba(224, 122, 63, 0.28);
+            --glow-strong: rgba(224, 122, 63, 0.45);
+            --flow: linear-gradient(90deg, #ff7a45, #ff4d8d, #f5a623, #ff7a45);
+            --shadow: rgba(160, 90, 40, 0.14);
+            --inset-hi: rgba(255, 255, 255, 0.7);
+            --footer: #a08a78;
+        }
+
+        html[data-theme="noon"] {
+            --page-bg: #eef8f8;
+            --glow-1: rgba(64, 186, 180, 0.20);
+            --glow-2: rgba(96, 165, 250, 0.18);
+            --glow-3: rgba(132, 216, 190, 0.16);
+            --bg-1: #f2fbfa;
+            --bg-2: #e8f4f6;
+            --panel: rgba(255, 255, 255, 0.74);
+            --panel-2: rgba(255, 255, 255, 0.94);
+            --soft-bg: rgba(255, 255, 255, 0.6);
+            --soft-bg-2: rgba(255, 255, 255, 0.42);
+            --chip-bg: rgba(31, 156, 156, 0.10);
+            --line: rgba(30, 110, 120, 0.18);
+            --line-hover: rgba(30, 110, 120, 0.34);
+            --ink: #17343a;
+            --ink-2: #4d7278;
+            --ink-3: #7b9ba1;
+            --blue: #167b8a;
+            --violet: #3a86c8;
+            --green: #159a6a;
+            --btn-2: #2b9fc4;
+            --btn-shadow: rgba(31, 156, 156, 0.28);
+            --link: #116f7d;
+            --link-line: rgba(17, 111, 125, 0.45);
+            --link-hover: #1f9c9c;
+            --focus: rgba(31, 156, 156, 0.20);
+            --thumb: rgba(30, 110, 120, 0.28);
+            --active-bg: rgba(31, 156, 156, 0.14);
+            --copied-bg: rgba(21, 154, 106, 0.13);
+            --copied-line: rgba(21, 154, 106, 0.42);
+            --empty-bg: rgba(30, 110, 120, 0.05);
+            --empty-line: rgba(30, 110, 120, 0.14);
+            --glow: rgba(31, 156, 156, 0.28);
+            --glow-strong: rgba(31, 156, 156, 0.45);
+            --flow: linear-gradient(90deg, #26c6a6, #3b9de0, #57d3b0, #26c6a6);
+            --shadow: rgba(20, 90, 100, 0.14);
+            --inset-hi: rgba(255, 255, 255, 0.8);
+            --footer: #7b9ba1;
         }
 
         * { box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; background: #0b0d1f; }
+        html { -webkit-text-size-adjust: 100%; background: var(--page-bg); }
 
         /* 仅改配色；max-width / margin / padding / text-align 全部保持原值 */
         body {
@@ -31,10 +138,10 @@
             color: var(--ink);
             min-height: 100vh;
             background:
-                radial-gradient(700px 380px at 12% -5%, rgba(122, 92, 255, 0.20), transparent 60%),
-                radial-gradient(600px 340px at 92% 8%, rgba(64, 156, 255, 0.16), transparent 62%),
-                radial-gradient(520px 300px at 50% 100%, rgba(196, 113, 237, 0.13), transparent 65%),
-                linear-gradient(160deg, #151033, #0b0d1f 70%);
+                radial-gradient(700px 380px at 12% -5%, var(--glow-1), transparent 60%),
+                radial-gradient(600px 340px at 92% 8%, var(--glow-2), transparent 62%),
+                radial-gradient(520px 300px at 50% 100%, var(--glow-3), transparent 65%),
+                linear-gradient(160deg, var(--bg-1), var(--bg-2) 70%);
             background-attachment: fixed;
         }
 
@@ -45,7 +152,7 @@
             font-size: 16px;
             font-weight: 600;
             text-decoration: none;
-            background: linear-gradient(90deg, #ff6b8a, #b07cff, #57c8ff, #ff9a6b, #ff6b8a);
+            background: var(--flow);
             background-size: 300% 100%;
             background-clip: text;
             -webkit-background-clip: text;
@@ -53,7 +160,7 @@
             animation: breatheColor 4s ease infinite;
             transition: transform 0.2s, filter 0.2s;
             line-height: 1.0;
-            filter: drop-shadow(0 2px 10px rgba(155, 123, 255, 0.35));
+            filter: drop-shadow(0 2px 10px var(--glow));
         }
         @keyframes breatheColor {
             0% { background-position: 0% 50%; }
@@ -62,7 +169,7 @@
         }
         .custom-link:hover, .custom-link:active {
             transform: scale(1.02);
-            filter: drop-shadow(0 2px 14px rgba(155, 123, 255, 0.6));
+            filter: drop-shadow(0 2px 14px var(--glow-strong));
         }
 
         /* 顶部工具栏：gap / padding / border-radius / margin 全部原值 */
@@ -79,10 +186,10 @@
             margin: 0 0 6px;
             backdrop-filter: blur(14px) saturate(130%);
             -webkit-backdrop-filter: blur(14px) saturate(130%);
-            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            box-shadow: 0 8px 26px var(--shadow), inset 0 1px 0 var(--inset-hi);
         }
         .top-bar button {
-            background: linear-gradient(135deg, var(--violet), #4f7bff);
+            background: linear-gradient(135deg, var(--violet), var(--btn-2));
             color: white;
             border: none;
             padding: 6px 14px;
@@ -91,7 +198,7 @@
             border-radius: 40px;
             cursor: pointer;
             white-space: nowrap;
-            box-shadow: 0 4px 14px rgba(92, 110, 255, 0.34);
+            box-shadow: 0 4px 14px var(--btn-shadow);
             transition: transform 0.15s, filter 0.15s;
         }
         .top-bar button:active { transform: scale(0.96); filter: brightness(0.88); }
@@ -101,7 +208,7 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: rgba(0, 0, 0, 0.18);
+            background: var(--soft-bg-2);
             padding: 2px 8px;
             border-radius: 40px;
             border: 1px solid var(--line);
@@ -111,16 +218,16 @@
             width: 50px;
             padding: 4px;
             border-radius: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--line-hover);
+            background: var(--soft-bg);
             color: var(--ink);
             text-align: center;
             font-size: 13px;
             outline: none;
         }
-        .jump-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(106, 168, 255, 0.18); }
+        .jump-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--focus); }
         .jump-btn {
-            background: rgba(255, 255, 255, 0.10) !important;
+            background: var(--chip-bg) !important;
             color: var(--ink-2) !important;
             padding: 4px 10px !important;
             font-size: 12px !important;
@@ -130,13 +237,13 @@
 
         .list-container { margin-top: 6px; text-align: left; border-top: 1px solid var(--line); padding-top: 8px; }
         .list-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; text-align: center; color: var(--ink); }
-        .list-title a { color: #7cc0ff !important; border-bottom-color: rgba(124, 192, 255, 0.45) !important; }
-        .list-title a:hover { color: #a9d8ff !important; }
+        .list-title a { color: var(--link) !important; border-bottom-color: var(--link-line) !important; }
+        .list-title a:hover { color: var(--link-hover) !important; }
 
         .blessing-list { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; padding: 2px; }
         .blessing-list::-webkit-scrollbar { width: 6px; }
         .blessing-list::-webkit-scrollbar-track { background: transparent; }
-        .blessing-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 99px; }
+        .blessing-list::-webkit-scrollbar-thumb { background: var(--thumb); border-radius: 99px; }
 
         .blessing-item {
             background: var(--panel);
@@ -153,20 +260,20 @@
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
         }
-        .blessing-item:hover { border-color: var(--line-hover); background: var(--panel-2); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24); }
-        .blessing-item:active { transform: scale(0.98); background: rgba(106, 168, 255, 0.16); }
-        .blessing-item.copied { background: rgba(66, 211, 146, 0.10); border-color: rgba(66, 211, 146, 0.42); opacity: 0.9; }
-        .blessing-item.empty-item { background: rgba(255, 255, 255, 0.025); border-color: rgba(255, 255, 255, 0.06); opacity: 0.7; cursor: default; }
-        .blessing-item.empty-item:hover { border-color: rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.025); box-shadow: none; }
+        .blessing-item:hover { border-color: var(--line-hover); background: var(--panel-2); box-shadow: 0 6px 18px var(--shadow); }
+        .blessing-item:active { transform: scale(0.98); background: var(--active-bg); }
+        .blessing-item.copied { background: var(--copied-bg); border-color: var(--copied-line); opacity: 0.9; }
+        .blessing-item.empty-item { background: var(--empty-bg); border-color: var(--empty-line); opacity: 0.7; cursor: default; }
+        .blessing-item.empty-item:hover { border-color: var(--empty-line); background: var(--empty-bg); box-shadow: none; }
         .blessing-num { color: var(--blue); font-weight: 600; min-width: 32px; font-size: 13px; }
         .blessing-text { color: var(--ink); flex: 1; font-size: 14px; word-break: break-word; }
         .blessing-item.empty-item .blessing-text { color: var(--ink-3); font-style: italic; }
         .copy-status { font-size: 11px; color: var(--ink-3); min-width: 48px; text-align: right; }
         .blessing-item.copied .copy-status { color: var(--green); }
 
-        .backup-links { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: #8a99b0; text-align: center; }
-        .backup-links a { color: #9aa6bd; text-decoration: none; margin: 0 6px; }
-        .backup-links a:hover { color: #7cc0ff; }
+        .backup-links { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--footer); text-align: center; }
+        .backup-links a { color: var(--ink-2); text-decoration: none; margin: 0 6px; }
+        .backup-links a:hover { color: var(--link); }
 
         /* 移动端断点：数值全部原样保留 */
         @media (max-width: 480px) {
@@ -187,6 +294,13 @@
             .custom-link { animation: none; }
         }
     </style>
+    <script>
+        (function () {
+            var h = new Date().getHours();
+            var t = (h >= 5 && h < 12) ? 'morning' : (h >= 12 && h < 18) ? 'noon' : 'night';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
 </head>
 <body>
 
@@ -209,7 +323,7 @@
     </div>
     <div class="backup-links">📌备用入口:<a href="https://menglitanyue.github.io/" target="_blank" rel="noopener noreferrer">https://menglitanyue.github.io/</a> | <a href="https://www.tanyue.qd.je//" target="_blank" rel="noopener noreferrer">www.tanyue.qd.je/</a><br><span style="font-size: 11px;">👆 如果当前无法访问，可尝试以上备用域名</span></div>
 
-    <!-- 本地预览用内嵌副本：线上 fetch 成功时完全不读它 -->
+    <!-- 本地调试用内嵌副本：线上 fetch 成功时完全不读它；内容与 texts.txt 保持一致 -->
     <script type="text/plain" id="embeddedTexts">1.素雪呈祥万象澄明
 2.冬日暖阳照九州
 3.冬日安康喜乐常伴
