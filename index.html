@@ -5,105 +5,170 @@
     <title>叹月祝福语qq群169177713</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <style>
-        body { font-family: system-ui, -apple-system, sans-serif; max-width: 560px; margin: 0 auto; padding: 12px 16px; text-align: center; background: #f8f9fa; }
-        
-        /* 渐变链接 */
-        .custom-link { 
-            display: inline-block; 
+        :root {
+            --panel: rgba(255, 255, 255, 0.055);
+            --panel-2: rgba(255, 255, 255, 0.09);
+            --line: rgba(255, 255, 255, 0.11);
+            --line-hover: rgba(255, 255, 255, 0.22);
+            --ink: #eef0ff;
+            --ink-2: #aab0cf;
+            --ink-3: #767d9e;
+            --blue: #6aa8ff;
+            --violet: #9b7bff;
+            --green: #42d392;
+        }
+
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; background: #0b0d1f; }
+
+        /* 仅改配色；max-width / margin / padding / text-align 全部保持原值 */
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            text-align: center;
+            color: var(--ink);
+            min-height: 100vh;
+            background:
+                radial-gradient(700px 380px at 12% -5%, rgba(122, 92, 255, 0.20), transparent 60%),
+                radial-gradient(600px 340px at 92% 8%, rgba(64, 156, 255, 0.16), transparent 62%),
+                radial-gradient(520px 300px at 50% 100%, rgba(196, 113, 237, 0.13), transparent 65%),
+                linear-gradient(160deg, #151033, #0b0d1f 70%);
+            background-attachment: fixed;
+        }
+
+        /* 渐变链接：字号、间距、行高、动画时长全部原值，仅微调渐变色与发光 */
+        .custom-link {
+            display: inline-block;
             margin: 0px 0 0px;
             font-size: 16px;
-            font-weight: 600; 
-            text-decoration: none; 
-            background: linear-gradient(90deg, #ff4d4d, #4caf50, #2196f3, #9c27b0, #ff4d4d); 
-            background-size: 300% 100%; 
-            background-clip: text; 
-            -webkit-background-clip: text; 
-            color: transparent; 
-            animation: breatheColor 4s ease infinite; 
-            transition: transform 0.2s; 
+            font-weight: 600;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ff6b8a, #b07cff, #57c8ff, #ff9a6b, #ff6b8a);
+            background-size: 300% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: breatheColor 4s ease infinite;
+            transition: transform 0.2s, filter 0.2s;
             line-height: 1.0;
+            filter: drop-shadow(0 2px 10px rgba(155, 123, 255, 0.35));
         }
-        @keyframes breatheColor { 
-            0% { background-position: 0% 50%; } 
-            50% { background-position: 100% 50%; } 
-            100% { background-position: 0% 50%; } 
+        @keyframes breatheColor {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
-        .custom-link:hover, .custom-link:active { transform: scale(1.02); }
-        
-        /* 顶部工具栏：紧凑布局 */
+        .custom-link:hover, .custom-link:active {
+            transform: scale(1.02);
+            filter: drop-shadow(0 2px 14px rgba(155, 123, 255, 0.6));
+        }
+
+        /* 顶部工具栏：gap / padding / border-radius / margin 全部原值 */
         .top-bar {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: #fff;
+            background: var(--panel);
             padding: 6px 10px;
             border-radius: 60px;
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--line);
             margin: 0 0 6px;
+            backdrop-filter: blur(14px) saturate(130%);
+            -webkit-backdrop-filter: blur(14px) saturate(130%);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07);
         }
         .top-bar button {
-            background: #0078d4;
+            background: linear-gradient(135deg, var(--violet), #4f7bff);
             color: white;
             border: none;
             padding: 6px 14px;
-            font-size: 15px;          /* 统一字体大小15px */
-            font-weight: 700;         /* 加粗 */
+            font-size: 15px;
+            font-weight: 700;
             border-radius: 40px;
             cursor: pointer;
             white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(92, 110, 255, 0.34);
+            transition: transform 0.15s, filter 0.15s;
         }
-        .top-bar button:active { transform: scale(0.96); opacity: 0.8; }
-        
-        .counter {
-            color: #666;
-            font-size: 13px;
-            font-weight: 500;
-            white-space: nowrap;
-        }
+        .top-bar button:active { transform: scale(0.96); filter: brightness(0.88); }
+
+        .counter { color: var(--ink-2); font-size: 13px; font-weight: 500; white-space: nowrap; }
         .jump-area {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: #f8f9fa;
+            background: rgba(0, 0, 0, 0.18);
             padding: 2px 8px;
             border-radius: 40px;
+            border: 1px solid var(--line);
         }
-        .jump-area span {
-            font-size: 13px;
-            color: #555;
-        }
+        .jump-area span { font-size: 13px; color: var(--ink-2); }
         .jump-input {
             width: 50px;
             padding: 4px;
             border-radius: 30px;
-            border: 1px solid #ccc;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--ink);
             text-align: center;
             font-size: 13px;
+            outline: none;
         }
+        .jump-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(106, 168, 255, 0.18); }
         .jump-btn {
-            background: #6c757d !important;
+            background: rgba(255, 255, 255, 0.10) !important;
+            color: var(--ink-2) !important;
             padding: 4px 10px !important;
             font-size: 12px !important;
             font-weight: 500 !important;
+            box-shadow: none !important;
         }
-        
-        .list-container { margin-top: 6px; text-align: left; border-top: 1px solid #e9ecef; padding-top: 8px; }
-        .list-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; text-align: center; color: #333; }
+
+        .list-container { margin-top: 6px; text-align: left; border-top: 1px solid var(--line); padding-top: 8px; }
+        .list-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; text-align: center; color: var(--ink); }
+        .list-title a { color: #7cc0ff !important; border-bottom-color: rgba(124, 192, 255, 0.45) !important; }
+        .list-title a:hover { color: #a9d8ff !important; }
+
         .blessing-list { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; padding: 2px; }
-        .blessing-item { background: white; padding: 10px 12px; border-radius: 12px; cursor: pointer; transition: all 0.2s; border: 1px solid #e0e0e0; font-size: 14px; line-height: 1.4; display: flex; align-items: center; gap: 8px; }
-        .blessing-item:active { transform: scale(0.98); background: #e8f4fd; }
-        .blessing-item.copied { background: #d4edda; border-color: #28a745; opacity: 0.9; }
-        .blessing-item.empty-item { background: #f5f5f5; border-color: #ddd; opacity: 0.7; cursor: default; }
-        .blessing-num { color: #0078d4; font-weight: 600; min-width: 32px; font-size: 13px; }
-        .blessing-text { color: #333; flex: 1; font-size: 14px; word-break: break-word; }
-        .blessing-item.empty-item .blessing-text { color: #999; font-style: italic; }
-        .copy-status { font-size: 11px; color: #999; min-width: 48px; text-align: right; }
-        .blessing-item.copied .copy-status { color: #28a745; }
-        .backup-links { margin-top: 24px; padding-top: 12px; border-top: 1px solid #e9ecef; font-size: 12px; color: #8a99b0; text-align: center; }
-        .backup-links a { color: #6c757d; text-decoration: none; margin: 0 6px; }
-        
+        .blessing-list::-webkit-scrollbar { width: 6px; }
+        .blessing-list::-webkit-scrollbar-track { background: transparent; }
+        .blessing-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 99px; }
+
+        .blessing-item {
+            background: var(--panel);
+            padding: 10px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--line);
+            font-size: 14px;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .blessing-item:hover { border-color: var(--line-hover); background: var(--panel-2); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24); }
+        .blessing-item:active { transform: scale(0.98); background: rgba(106, 168, 255, 0.16); }
+        .blessing-item.copied { background: rgba(66, 211, 146, 0.10); border-color: rgba(66, 211, 146, 0.42); opacity: 0.9; }
+        .blessing-item.empty-item { background: rgba(255, 255, 255, 0.025); border-color: rgba(255, 255, 255, 0.06); opacity: 0.7; cursor: default; }
+        .blessing-item.empty-item:hover { border-color: rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.025); box-shadow: none; }
+        .blessing-num { color: var(--blue); font-weight: 600; min-width: 32px; font-size: 13px; }
+        .blessing-text { color: var(--ink); flex: 1; font-size: 14px; word-break: break-word; }
+        .blessing-item.empty-item .blessing-text { color: var(--ink-3); font-style: italic; }
+        .copy-status { font-size: 11px; color: var(--ink-3); min-width: 48px; text-align: right; }
+        .blessing-item.copied .copy-status { color: var(--green); }
+
+        .backup-links { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: #8a99b0; text-align: center; }
+        .backup-links a { color: #9aa6bd; text-decoration: none; margin: 0 6px; }
+        .backup-links a:hover { color: #7cc0ff; }
+
+        /* 移动端断点：数值全部原样保留 */
         @media (max-width: 480px) {
             body { padding: 8px 12px; }
             .top-bar { gap: 6px; padding: 4px 8px; margin-bottom: 4px; }
@@ -117,10 +182,14 @@
             .blessing-item { padding: 8px 10px; }
             .blessing-text { font-size: 13px; }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .custom-link { animation: none; }
+        }
     </style>
 </head>
 <body>
-    
+
     <!-- 顶部工具栏 -->
     <div class="top-bar">
         <button id="copyBtn">复制</button>
@@ -131,15 +200,117 @@
         </div>
         <button id="resetBtn">重置</button>
     </div>
-    
+
     <a class="custom-link" href="jiaoben.html" target="_blank" rel="noopener noreferrer">📢 点击查看放三2全自动抢宝藏+任务脚本</a>
-    
+
     <div class="list-container">
         <div class="list-title">免费自动祝福脚本 <span style="font-size: 14px; font-weight: normal;"><a href="https://qm.qq.com/q/NIcPYKWoW6" target="_blank" rel="noopener noreferrer" style="color: #0078d4; text-decoration: none; border-bottom: 1px dashed #0078d4;">放2脚本群:169177713</a></span></div>
         <div class="blessing-list" id="blessingList"><div style="text-align: center; padding: 20px;">加载中...</div></div>
     </div>
     <div class="backup-links">📌备用入口:<a href="https://menglitanyue.github.io/" target="_blank" rel="noopener noreferrer">https://menglitanyue.github.io/</a> | <a href="https://www.tanyue.qd.je//" target="_blank" rel="noopener noreferrer">www.tanyue.qd.je/</a><br><span style="font-size: 11px;">👆 如果当前无法访问，可尝试以上备用域名</span></div>
-    
+
+    <!-- 本地预览用内嵌副本：线上 fetch 成功时完全不读它 -->
+    <script type="text/plain" id="embeddedTexts">1.素雪呈祥万象澄明
+2.冬日暖阳照九州
+3.冬日安康喜乐常伴
+4.愿你三冬暖春不寒
+5.天冷记得添衣保暖
+6.雪落无声祝福有声
+7.热茶暖手好友暖心
+8.寒冬有暖日子有光
+9.晨起有暖阳夜归有灯
+10.愿冬日暖阳照进心间
+11.愿你冬日有暖阳身边有良人
+12.寒风有尽暖意无穷
+13.冬日安好万事顺遂
+14.围炉煮茶岁月安暖
+15.添衣保暖照顾好自己
+16.健康平安快乐常相伴
+17.天寒地冻心暖如春
+18.冬深了记得添衣保暖
+19.愿这个冬天有人暖你心
+20.雪花带来好运暖阳送来安康
+21.寒潮来袭照顾好自己
+22.冬日暖阳照亮前程
+23.平安顺遂温暖过冬
+24.好想看雪景
+25.北风卷地白草折
+26.胡天八月即飞雪
+27.忽如一夜春风来
+28.千树万树梨花开
+29.终南阴岭秀
+30.积雪浮云端
+31.林表明霁色
+32.城中增暮寒
+33.枕上角声微
+34.离情未息机
+35.梦回三楚寺
+36.寒入五更衣
+37.月没栖禽动
+38.霜晴冻叶飞
+39.邯郸驿里逢冬至
+40.抱膝灯前影伴身
+41.想得家中夜深坐
+42.还应说著远行人
+43.浩汗霜风刮天地
+44.温泉火井无生意
+45.泽国龙蛇冻不伸
+46.南山瘦柏消残翠
+47.千里黄云白日曛
+48.北风吹雁雪纷纷
+49.莫愁前路无知己
+50.天下谁人不识君
+51.冬日有暖阳生活有希望
+52.寒风吹不走心中温暖
+53.愿你冬日不寒岁月温暖
+54.早睡晚起冬日养藏
+55.阳光满怀好运常在
+56.愿你身边有暖心中有光
+57.冬来无恙喜乐长安
+58.一杯热茶暖透寒冬
+59.好友问候暖过棉衣
+60.冬日顺遂平安喜乐
+61.愿寒冷远离温暖靠近
+62.雪落成诗日子成暖
+63.添衣加被好梦相随
+64.冬日有光心中有暖
+65.愿你冬天有人陪有热汤
+66.愿所有美好如约而至
+67.冬天很冷你要很暖
+68.一声画角谯门
+69.半庭新月黄昏
+70.雪里山前水滨
+71.墙角数枝梅
+72.凌寒独自开
+73.遥知不是雪
+74.为有暗香来
+75.晨起开门雪满山
+76.雪晴云淡日光寒
+77.檐流未滴梅花冻
+78.一种清孤不等闲
+79.寒夜客来茶当酒
+80.竹炉汤沸火初红
+81.寻常一样窗前月
+82.才有梅花便不同
+83.风劲角弓鸣
+84.将军猎渭城
+85.草枯鹰眼疾
+86.雪尽马蹄轻
+87.忽过新丰市
+88.还归细柳营
+89.回看射雕处
+90.千里暮云平
+91.燕山雪花大如席
+92.片片吹落轩辕台
+93.天津桥下冰初结
+94.洛阳陌上人行绝
+95.榆柳萧疏楼阁闲
+96.月明直见嵩山雪
+97.沉沉更鼓急
+98.渐渐人声绝
+99.吹灯窗更明
+100.月照一天雪</script>
+
     <script>
         let texts = [], rawLines = [], copiedStatus = [], currentIndex = 0, isCopying = false;
         const counterEl = document.getElementById('counter');
@@ -156,21 +327,21 @@
             const content = trimmed.replace(/^\d+[\.\t．]\s*/, '').trim();
             return content;
         }
-        
+
         // 🌟 这里也加上了全角句点 `．` 的支持
-        function removeNumberPrefixAndTrim(line) { 
-            return line.replace(/^\d+[\.\t．]\s*/, '').trim(); 
+        function removeNumberPrefixAndTrim(line) {
+            return line.replace(/^\d+[\.\t．]\s*/, '').trim();
         }
-        
+
         function extractNumber(line) { const m = line.match(/^\d+/); return m ? m[0] : ''; }
         async function copyToClipboard(text) {
             const clean = text.trim();
             if (!clean) return false;
-            try { await navigator.clipboard.writeText(clean); return true; } 
+            try { await navigator.clipboard.writeText(clean); return true; }
             catch { const ta = document.createElement('textarea'); ta.value = clean; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok; }
         }
         function escapeHtml(s) { return s.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
-        
+
         function renderBlessingList() {
             if (!rawLines.length) { blessingListEl.innerHTML = '<div style="text-align:center;padding:20px;">暂无祝福语</div>'; return; }
             blessingListEl.innerHTML = rawLines.map((line, idx) => {
@@ -205,32 +376,37 @@
                 });
             });
         }
-        
+
         async function loadTexts() {
+            let txt = null;
             try {
+                // 线上：照旧读取服务器 texts.txt，行为与原版完全一致
                 const resp = await fetch('texts.txt');
-                const txt = await resp.text();
-                const allLines = txt.split('\n');
-                rawLines = [];
-                for (let line of allLines) {
-                    const trimmed = line.trim();
-                    if (trimmed === '') { rawLines.push(''); } 
-                    else { rawLines.push(line); }
-                }
-                texts = rawLines.map(line => line === '' ? '' : removeNumberPrefixAndTrim(line));
-                copiedStatus = new Array(texts.length).fill(false);
-                updateDisplay();
-                renderBlessingList();
-            } catch(e) {
-                blessingListEl.innerHTML = '<div style="text-align:center;padding:20px;">❌ 加载失败</div>';
-                counterEl.textContent = '加载失败';
+                if (resp.ok) txt = await resp.text();
+            } catch (e) {
+                // 本地 file:// 双击打开时 fetch 会被浏览器拦截，走内嵌副本
             }
+            if (txt === null) {
+                const embedded = document.getElementById('embeddedTexts');
+                txt = embedded ? embedded.textContent : '';
+            }
+            const allLines = txt.split('\n');
+            rawLines = [];
+            for (let line of allLines) {
+                const trimmed = line.trim();
+                if (trimmed === '') { rawLines.push(''); }
+                else { rawLines.push(line); }
+            }
+            texts = rawLines.map(line => line === '' ? '' : removeNumberPrefixAndTrim(line));
+            copiedStatus = new Array(texts.length).fill(false);
+            updateDisplay();
+            renderBlessingList();
         }
-        
+
         function updateDisplay() {
-            if (!texts.length) { 
+            if (!texts.length) {
                 counterEl.textContent = '加载中...';
-                return; 
+                return;
             }
             let effectiveIndex = currentIndex;
             while (effectiveIndex < texts.length && texts[effectiveIndex] === '') effectiveIndex++;
@@ -242,7 +418,7 @@
                 counterEl.textContent = `已完成 ${texts.length} / ${texts.length} 条`;
             }
         }
-        
+
         async function copyAndNext() {
             if (isCopying) return;
             if (!texts.length) return;
@@ -263,14 +439,14 @@
                 updateDisplay();
             }
         }
-        
-        function reset() { 
-            currentIndex = 0; 
-            copiedStatus.fill(false); 
-            updateDisplay(); 
-            renderBlessingList(); 
+
+        function reset() {
+            currentIndex = 0;
+            copiedStatus.fill(false);
+            updateDisplay();
+            renderBlessingList();
         }
-        
+
         function jumpTo() {
             if (!texts.length) return;
             let t = parseInt(jumpInput.value);
@@ -280,7 +456,7 @@
             jumpInput.value = '';
             updateDisplay();
         }
-        
+
         copyBtn.addEventListener('click', copyAndNext);
         resetBtn.addEventListener('click', reset);
         jumpBtn.addEventListener('click', jumpTo);
