@@ -13,7 +13,7 @@
             --glow-3: rgba(196, 113, 237, 0.13);
             --bg-1: #151033;
             --bg-2: #0b0d1f;
-            --veil: linear-gradient(160deg, rgba(11, 9, 31, 0.42), rgba(11, 9, 31, 0.52));
+            --veil: linear-gradient(160deg, rgba(11, 9, 31, 0.32), rgba(11, 9, 31, 0.42));
             --panel: rgba(255, 255, 255, 0.028);
             --panel-2: rgba(255, 255, 255, 0.055);
             --soft-bg: rgba(255, 255, 255, 0.022);
@@ -45,6 +45,7 @@
             --shadow: rgba(0, 0, 0, 0.28);
             --inset-hi: rgba(255, 255, 255, 0.07);
             --footer: #8a99b0;
+            --engrave: 0 1px 1px rgba(255,255,255,0.30), 0 -1px 2px rgba(0,0,0,0.85), 0 2px 3px rgba(0,0,0,0.35);
         }
 
         html[data-theme="morning"] {
@@ -54,7 +55,7 @@
             --glow-3: rgba(255, 139, 160, 0.14);
             --bg-1: #fff9f2;
             --bg-2: #fff1e6;
-            --veil: linear-gradient(160deg, rgba(255, 246, 238, 0.46), rgba(255, 241, 230, 0.56));
+            --veil: linear-gradient(160deg, rgba(255, 246, 238, 0.30), rgba(255, 241, 230, 0.40));
             --panel: rgba(255, 255, 255, 0.22);
             --panel-2: rgba(255, 255, 255, 0.36);
             --soft-bg: rgba(255, 255, 255, 0.20);
@@ -86,6 +87,7 @@
             --shadow: rgba(160, 90, 40, 0.14);
             --inset-hi: rgba(255, 255, 255, 0.7);
             --footer: #a08a78;
+            --engrave: 0 1px 1px rgba(255,255,255,1), 0 -1px 2px rgba(90,60,40,0.55), 0 2px 3px rgba(90,60,40,0.22);
         }
 
         html[data-theme="noon"] {
@@ -95,7 +97,7 @@
             --glow-3: rgba(132, 216, 190, 0.16);
             --bg-1: #f2fbfa;
             --bg-2: #e8f4f6;
-            --veil: linear-gradient(160deg, rgba(238, 248, 248, 0.46), rgba(232, 244, 246, 0.56));
+            --veil: linear-gradient(160deg, rgba(238, 248, 248, 0.30), rgba(232, 244, 246, 0.40));
             --panel: rgba(255, 255, 255, 0.22);
             --panel-2: rgba(255, 255, 255, 0.36);
             --soft-bg: rgba(255, 255, 255, 0.20);
@@ -127,6 +129,7 @@
             --shadow: rgba(20, 90, 100, 0.14);
             --inset-hi: rgba(255, 255, 255, 0.8);
             --footer: #7b9ba1;
+            --engrave: 0 1px 1px rgba(255,255,255,1), 0 -1px 2px rgba(20,60,70,0.55), 0 2px 3px rgba(20,60,70,0.22);
         }
 
         * { box-sizing: border-box; }
@@ -199,14 +202,11 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: var(--panel);
+            background: transparent;
             padding: 6px 10px;
             border-radius: 60px;
-            border: 1px solid var(--line);
+            border: none;
             margin: 0 0 6px;
-            backdrop-filter: blur(2px) saturate(115%);
-            -webkit-backdrop-filter: blur(2px) saturate(115%);
-            box-shadow: 0 8px 26px var(--shadow), inset 0 1px 0 var(--inset-hi);
         }
         .top-bar button {
             background: linear-gradient(135deg, var(--violet), var(--btn-2));
@@ -223,23 +223,23 @@
         }
         .top-bar button:active { transform: scale(0.96); filter: brightness(0.88); }
 
-        .counter { color: var(--ink-2); font-size: 13px; font-weight: 500; white-space: nowrap; }
+        .counter { color: var(--ink-2); font-size: 13px; font-weight: 500; white-space: nowrap; text-shadow: var(--engrave); }
         .jump-area {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: var(--soft-bg-2);
+            background: transparent;
             padding: 2px 8px;
             border-radius: 40px;
-            border: 1px solid var(--line);
+            border: none;
         }
         .jump-area span { font-size: 13px; color: var(--ink-2); }
         .jump-input {
             width: 50px;
             padding: 4px;
             border-radius: 30px;
-            border: 1px solid var(--line-hover);
-            background: var(--soft-bg);
+            border: 1px solid var(--line);
+            background: transparent;
             color: var(--ink);
             text-align: center;
             font-size: 13px;
@@ -255,8 +255,8 @@
             box-shadow: none !important;
         }
 
-        .list-container { margin-top: 6px; text-align: left; border-top: 1px solid var(--line); padding-top: 8px; }
-        .list-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; text-align: center; color: var(--ink); }
+        .list-container { margin-top: 6px; text-align: left; border-top: none; padding-top: 8px; }
+        .list-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; text-align: center; color: var(--ink); text-shadow: var(--engrave); }
         .list-title a { color: var(--link) !important; border-bottom-color: var(--link-line) !important; }
         .list-title a:hover { color: var(--link-hover) !important; }
 
@@ -266,30 +266,30 @@
         .blessing-list::-webkit-scrollbar-thumb { background: var(--thumb); border-radius: 99px; }
 
         .blessing-item {
-            background: var(--panel);
+            background: transparent;
             padding: 10px 12px;
             border-radius: 12px;
             cursor: pointer;
             transition: all 0.2s;
-            border: 1px solid var(--line);
+            border: none;
             font-size: 14px;
             line-height: 1.4;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        .blessing-item:hover { border-color: var(--line-hover); background: var(--panel-2); box-shadow: 0 6px 18px var(--shadow); }
+        .blessing-item:hover { background: var(--soft-bg-2); }
         .blessing-item:active { transform: scale(0.98); background: var(--active-bg); }
-        .blessing-item.copied { background: var(--copied-bg); border-color: var(--copied-line); opacity: 0.9; }
-        .blessing-item.empty-item { background: var(--empty-bg); border-color: var(--empty-line); opacity: 0.7; cursor: default; }
-        .blessing-item.empty-item:hover { border-color: var(--empty-line); background: var(--empty-bg); box-shadow: none; }
-        .blessing-num { color: var(--blue); font-weight: 600; min-width: 32px; font-size: 13px; }
-        .blessing-text { color: var(--ink); flex: 1; font-size: 14px; word-break: break-word; }
+        .blessing-item.copied { background: var(--copied-bg); box-shadow: inset 3px 0 0 var(--green); }
+        .blessing-item.empty-item { background: transparent; opacity: 0.55; cursor: default; }
+        .blessing-item.empty-item:hover { background: transparent; box-shadow: none; }
+        .blessing-num { color: var(--blue); font-weight: 600; min-width: 32px; font-size: 13px; text-shadow: var(--engrave); }
+        .blessing-text { color: var(--ink); flex: 1; font-size: 14px; word-break: break-word; text-shadow: var(--engrave); }
         .blessing-item.empty-item .blessing-text { color: var(--ink-3); font-style: italic; }
-        .copy-status { font-size: 11px; color: var(--ink-3); min-width: 48px; text-align: right; }
+        .copy-status { font-size: 11px; color: var(--ink-3); min-width: 48px; text-align: right; text-shadow: var(--engrave); }
         .blessing-item.copied .copy-status { color: var(--green); }
 
-        .backup-links { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--footer); text-align: center; }
+        .backup-links { margin-top: 24px; padding-top: 12px; border-top: none; font-size: 12px; color: var(--footer); text-align: center; }
         .backup-links a { color: var(--ink-2); text-decoration: none; margin: 0 6px; }
         .backup-links a:hover { color: var(--link); }
 
@@ -316,7 +316,7 @@
         (function () {
             var root = document.documentElement;
             var h = new Date().getHours();
-            var t = (h >= 5 && h < 12) ? 'morning' : (h >= 12 && h < 18) ? 'noon' : 'night';
+            var t = (h >= 5 && h < 12) ? 'morning' : 'noon';
             root.setAttribute('data-theme', t);
             var bgs = [
                 'images/BJ01.jpeg', 'images/BJ02.jpeg', 'images/BJ03.jpeg',
