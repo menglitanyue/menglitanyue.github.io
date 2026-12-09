@@ -13,7 +13,7 @@
             --glow-3: rgba(196, 113, 237, 0.13);
             --bg-1: #151033;
             --bg-2: #0b0d1f;
-            --veil: linear-gradient(160deg, rgba(11, 9, 31, 0.80), rgba(11, 9, 31, 0.88));
+            --veil: linear-gradient(160deg, rgba(11, 9, 31, 0.42), rgba(11, 9, 31, 0.52));
             --panel: rgba(255, 255, 255, 0.055);
             --panel-2: rgba(255, 255, 255, 0.09);
             --soft-bg: rgba(255, 255, 255, 0.04);
@@ -64,7 +64,7 @@
             --glow-3: rgba(255, 139, 160, 0.14);
             --bg-1: #fff9f2;
             --bg-2: #fff1e6;
-            --veil: linear-gradient(160deg, rgba(255, 246, 238, 0.84), rgba(255, 241, 230, 0.90));
+            --veil: linear-gradient(160deg, rgba(255, 246, 238, 0.46), rgba(255, 241, 230, 0.56));
             --panel: rgba(255, 255, 255, 0.72);
             --panel-2: rgba(255, 255, 255, 0.92);
             --soft-bg: rgba(255, 255, 255, 0.6);
@@ -115,7 +115,7 @@
             --glow-3: rgba(132, 216, 190, 0.16);
             --bg-1: #f2fbfa;
             --bg-2: #e8f4f6;
-            --veil: linear-gradient(160deg, rgba(238, 248, 248, 0.84), rgba(232, 244, 246, 0.90));
+            --veil: linear-gradient(160deg, rgba(238, 248, 248, 0.46), rgba(232, 244, 246, 0.56));
             --panel: rgba(255, 255, 255, 0.74);
             --panel-2: rgba(255, 255, 255, 0.94);
             --soft-bg: rgba(255, 255, 255, 0.6);
@@ -179,16 +179,21 @@
             color: var(--ink);
         }
 
-        /* 背景图走固定伪元素，避免 iOS Safari 下 fixed+cover 的尺寸兼容问题 */
+        /* 背景图限制在文字内容框宽度内，contain 完整显示，电脑手机都缩放适配 */
         body::before {
             content: '';
             position: fixed;
-            inset: 0;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(100%, 560px);
             z-index: -1;
             pointer-events: none;
             background:
                 var(--veil),
-                var(--bg-image) center / cover no-repeat;
+                var(--bg-image) center / contain no-repeat;
+            background-color: var(--page-bg);
         }
 
         .container {
