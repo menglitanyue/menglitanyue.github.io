@@ -45,6 +45,10 @@
             --shadow: rgba(0, 0, 0, 0.28);
             --inset-hi: rgba(255, 255, 255, 0.07);
             --footer: #8a99b0;
+            --relief-ink: #5f6368;
+            --relief-hi: rgba(255,255,255,.95);
+            --relief-sh: rgba(0,0,0,.25);
+            --relief-far: rgba(0,0,0,.12);
             --engrave: 0 1px 1px rgba(255,255,255,0.30), 0 -1px 2px rgba(0,0,0,0.85), 0 2px 3px rgba(0,0,0,0.35);
             --stroke: -1px 0px 0 rgba(6,5,18,0.95), 1px 0px 0 rgba(6,5,18,0.95), 0px -1px 0 rgba(6,5,18,0.95), 0px 1px 0 rgba(6,5,18,0.95), -1px -1px 0 rgba(6,5,18,0.95), 1px -1px 0 rgba(6,5,18,0.95), -1px 1px 0 rgba(6,5,18,0.95), 1px 1px 0 rgba(6,5,18,0.95), -2px 0px 0 rgba(6,5,18,0.50), 2px 0px 0 rgba(6,5,18,0.50), 0px -2px 0 rgba(6,5,18,0.50), 0px 2px 0 rgba(6,5,18,0.50);
         }
@@ -88,6 +92,10 @@
             --shadow: rgba(160, 90, 40, 0.14);
             --inset-hi: rgba(255, 255, 255, 0.7);
             --footer: #a08a78;
+            --relief-ink: #5d544c;
+            --relief-hi: rgba(255,255,255,.98);
+            --relief-sh: rgba(92,61,36,.27);
+            --relief-far: rgba(92,61,36,.11);
             --engrave: 0 1px 1px rgba(255,255,255,1), 0 -1px 2px rgba(90,60,40,0.55), 0 2px 3px rgba(90,60,40,0.22);
             --stroke: -1px 0px 0 rgba(255,255,255,0.98), 1px 0px 0 rgba(255,255,255,0.98), 0px -1px 0 rgba(255,255,255,0.98), 0px 1px 0 rgba(255,255,255,0.98), -1px -1px 0 rgba(255,255,255,0.98), 1px -1px 0 rgba(255,255,255,0.98), -1px 1px 0 rgba(255,255,255,0.98), 1px 1px 0 rgba(255,255,255,0.98), -2px 0px 0 rgba(255,255,255,0.60), 2px 0px 0 rgba(255,255,255,0.60), 0px -2px 0 rgba(255,255,255,0.60), 0px 2px 0 rgba(255,255,255,0.60);
         }
@@ -131,6 +139,10 @@
             --shadow: rgba(20, 90, 100, 0.14);
             --inset-hi: rgba(255, 255, 255, 0.8);
             --footer: #7b9ba1;
+            --relief-ink: #4b6268;
+            --relief-hi: rgba(255,255,255,.98);
+            --relief-sh: rgba(24,72,82,.25);
+            --relief-far: rgba(24,72,82,.11);
             --engrave: 0 1px 1px rgba(255,255,255,1), 0 -1px 2px rgba(20,60,70,0.55), 0 2px 3px rgba(20,60,70,0.22);
             --stroke: -1px 0px 0 rgba(255,255,255,0.98), 1px 0px 0 rgba(255,255,255,0.98), 0px -1px 0 rgba(255,255,255,0.98), 0px 1px 0 rgba(255,255,255,0.98), -1px -1px 0 rgba(255,255,255,0.98), 1px -1px 0 rgba(255,255,255,0.98), -1px 1px 0 rgba(255,255,255,0.98), 1px 1px 0 rgba(255,255,255,0.98), -2px 0px 0 rgba(255,255,255,0.60), 2px 0px 0 rgba(255,255,255,0.60), 0px -2px 0 rgba(255,255,255,0.60), 0px 2px 0 rgba(255,255,255,0.60);
         }
@@ -182,8 +194,9 @@
             background-size: 300% 100%;
             background-clip: text;
             -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             color: transparent;
-            animation: breatheColor 4s ease infinite;
+            animation: breatheColor 3s linear infinite;
             transition: transform 0.2s;
             line-height: 1.0;
         }
@@ -283,16 +296,22 @@
         .blessing-item.empty-item { background: transparent; opacity: 0.55; cursor: default; }
         .blessing-item.empty-item:hover { background: transparent; box-shadow: none; }
         .blessing-num { color: var(--blue); font-weight: 600; min-width: 32px; font-size: 13px; text-shadow: var(--stroke), var(--engrave); }
-        /* 不锈钢金属质感祝福语：渐变金属体 + 拉丝层 + 扫光层 */
-        /* 浮雕嵌入文字：沿多层雕刻阴影，字号保持 16px */
+        /* 白底浅浮雕：按时段微调暖/冷色调，固定常见中文字体避免设备差异 */
         .blessing-text {
-            color: var(--ink);
+            font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "苹方", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+            color: var(--relief-ink);
             flex: 1;
-            font-size: 16px;
+            font-size: 17px;
+            font-weight: 500;
+            letter-spacing: .4px;
             word-break: break-word;
-            text-shadow: var(--engrave);
+            -webkit-text-stroke: .2px currentColor;
+            text-shadow:
+                -1px -1px 0 var(--relief-hi),
+                1px 1px 0 var(--relief-sh),
+                0 2px 3px var(--relief-far);
         }
-        .blessing-item.empty-item .blessing-text { color: var(--ink-3); font-style: italic; }
+        .blessing-item.empty-item .blessing-text { color: var(--ink-3); font-style: italic; font-weight: 400; letter-spacing: normal; -webkit-text-stroke: 0; text-shadow: none; }
         .copy-status { font-size: 11px; color: var(--ink-3); min-width: 48px; text-align: right; text-shadow: var(--stroke), var(--engrave); }
         .blessing-item.copied .copy-status { color: var(--green); }
 
@@ -312,12 +331,9 @@
             .custom-link { font-size: 14px; margin: 4px 0; }
             .list-title { font-size: 15px; }
             .blessing-item { padding: 8px 10px; }
-            .blessing-text { font-size: 15px; }
+            .blessing-text { font-size: 16px; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .custom-link { animation: none; }
-        }
     </style>
     <script>
         (function () {
