@@ -13,7 +13,7 @@
             --glow-3: rgba(196, 113, 237, 0.13);
             --bg-1: #151033;
             --bg-2: #0b0d1f;
-            --veil: linear-gradient(160deg, rgba(11, 9, 31, 0.32), rgba(11, 9, 31, 0.42));
+            --veil: linear-gradient(160deg, rgba(11, 9, 31, 0.02), rgba(11, 9, 31, 0.02));
             --panel: rgba(255, 255, 255, 0.028);
             --panel-2: rgba(255, 255, 255, 0.055);
             --soft-bg: rgba(255, 255, 255, 0.022);
@@ -46,6 +46,7 @@
             --warn-line: #f59e0b;
             --footer: #8a99b0;
             --engrave: 0 1px 1px rgba(255,255,255,0.30), 0 -1px 2px rgba(0,0,0,0.85), 0 2px 3px rgba(0,0,0,0.35);
+            --stroke: -1px 0px 0 rgba(6,5,18,0.95), 1px 0px 0 rgba(6,5,18,0.95), 0px -1px 0 rgba(6,5,18,0.95), 0px 1px 0 rgba(6,5,18,0.95), -1px -1px 0 rgba(6,5,18,0.95), 1px -1px 0 rgba(6,5,18,0.95), -1px 1px 0 rgba(6,5,18,0.95), 1px 1px 0 rgba(6,5,18,0.95), -2px 0px 0 rgba(6,5,18,0.50), 2px 0px 0 rgba(6,5,18,0.50), 0px -2px 0 rgba(6,5,18,0.50), 0px 2px 0 rgba(6,5,18,0.50);
             --shadow: rgba(0, 0, 0, 0.45);
             --shadow-sm: rgba(0, 0, 0, 0.24);
             --inset-hi: rgba(255, 255, 255, 0.08);
@@ -65,7 +66,7 @@
             --glow-3: rgba(255, 139, 160, 0.14);
             --bg-1: #fff9f2;
             --bg-2: #fff1e6;
-            --veil: linear-gradient(160deg, rgba(255, 246, 238, 0.30), rgba(255, 241, 230, 0.40));
+            --veil: linear-gradient(160deg, rgba(255, 246, 238, 0.02), rgba(255, 241, 230, 0.02));
             --panel: rgba(255, 255, 255, 0.22);
             --panel-2: rgba(255, 255, 255, 0.36);
             --soft-bg: rgba(255, 255, 255, 0.20);
@@ -98,6 +99,7 @@
             --warn-line: #e8930b;
             --footer: #a08a78;
             --engrave: 0 1px 1px rgba(255,255,255,1), 0 -1px 2px rgba(90,60,40,0.55), 0 2px 3px rgba(90,60,40,0.22);
+            --stroke: -1px 0px 0 rgba(255,255,255,0.98), 1px 0px 0 rgba(255,255,255,0.98), 0px -1px 0 rgba(255,255,255,0.98), 0px 1px 0 rgba(255,255,255,0.98), -1px -1px 0 rgba(255,255,255,0.98), 1px -1px 0 rgba(255,255,255,0.98), -1px 1px 0 rgba(255,255,255,0.98), 1px 1px 0 rgba(255,255,255,0.98), -2px 0px 0 rgba(255,255,255,0.60), 2px 0px 0 rgba(255,255,255,0.60), 0px -2px 0 rgba(255,255,255,0.60), 0px 2px 0 rgba(255,255,255,0.60);
             --shadow: rgba(160, 90, 40, 0.16);
             --shadow-sm: rgba(160, 90, 40, 0.12);
             --inset-hi: rgba(255, 255, 255, 0.7);
@@ -117,7 +119,7 @@
             --glow-3: rgba(132, 216, 190, 0.16);
             --bg-1: #f2fbfa;
             --bg-2: #e8f4f6;
-            --veil: linear-gradient(160deg, rgba(238, 248, 248, 0.30), rgba(232, 244, 246, 0.40));
+            --veil: linear-gradient(160deg, rgba(238, 248, 248, 0.02), rgba(232, 244, 246, 0.02));
             --panel: rgba(255, 255, 255, 0.22);
             --panel-2: rgba(255, 255, 255, 0.36);
             --soft-bg: rgba(255, 255, 255, 0.20);
@@ -150,6 +152,7 @@
             --warn-line: #d98a0b;
             --footer: #7b9ba1;
             --engrave: 0 1px 1px rgba(255,255,255,1), 0 -1px 2px rgba(20,60,70,0.55), 0 2px 3px rgba(20,60,70,0.22);
+            --stroke: -1px 0px 0 rgba(255,255,255,0.98), 1px 0px 0 rgba(255,255,255,0.98), 0px -1px 0 rgba(255,255,255,0.98), 0px 1px 0 rgba(255,255,255,0.98), -1px -1px 0 rgba(255,255,255,0.98), 1px -1px 0 rgba(255,255,255,0.98), -1px 1px 0 rgba(255,255,255,0.98), 1px 1px 0 rgba(255,255,255,0.98), -2px 0px 0 rgba(255,255,255,0.60), 2px 0px 0 rgba(255,255,255,0.60), 0px -2px 0 rgba(255,255,255,0.60), 0px 2px 0 rgba(255,255,255,0.60);
             --shadow: rgba(20, 90, 100, 0.16);
             --shadow-sm: rgba(20, 90, 100, 0.12);
             --inset-hi: rgba(255, 255, 255, 0.8);
@@ -324,7 +327,7 @@
             margin-top: 12px;
             color: var(--ink-2);
             font-size: 13px;
-            text-shadow: var(--engrave);
+            text-shadow: var(--stroke), var(--engrave);
             border-bottom: none;
             padding-bottom: 14px;
         }
@@ -338,7 +341,7 @@
             font-weight: 600;
             color: var(--ink);
             margin-right: 4px;
-            text-shadow: var(--engrave);
+            text-shadow: var(--stroke), var(--engrave);
         }
 
         .intro-card {
@@ -356,7 +359,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            text-shadow: var(--engrave);
+            text-shadow: var(--stroke), var(--engrave);
         }
 
         .image-showcase {
@@ -439,7 +442,7 @@
             text-align: center;
             font-size: 13px;
             color: var(--ink-2);
-            text-shadow: var(--engrave);
+            text-shadow: var(--stroke), var(--engrave);
             padding: 8px 12px 14px;
             border-top: none;
             background: transparent;
@@ -480,7 +483,7 @@
             font-size: 15px;
             font-weight: 600;
             color: var(--ink);
-            text-shadow: var(--engrave);
+            text-shadow: var(--stroke), var(--engrave);
             margin-bottom: 12px;
             display: flex;
             align-items: center;
@@ -504,7 +507,7 @@
             font-size: 15px;
             font-weight: 500;
             color: var(--ink);
-            text-shadow: var(--engrave);
+            text-shadow: var(--stroke), var(--engrave);
             transition: 0.1s;
             cursor: pointer;
         }
@@ -552,7 +555,7 @@
             font-size: 11px;
             color: var(--ink-3);
             text-align: center;
-            text-shadow: var(--engrave);
+            text-shadow: var(--stroke), var(--engrave);
             margin-top: 28px;
             border-top: none;
             padding-top: 18px;
