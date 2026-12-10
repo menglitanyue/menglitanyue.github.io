@@ -344,30 +344,36 @@
         .blessing-item.empty-item:hover { background: transparent; box-shadow: none; }
         .blessing-num { color: var(--blue); font-weight: 600; min-width: 32px; font-size: 13px; text-shadow: var(--stroke), var(--engrave); }
         /* 白底浅浮雕：按时段微调暖/冷色调，固定常见中文字体避免设备差异 */
-        /* 方案 D：深色主题保持凸起浮雕（方案 A），浅色三主题刻入玻璃 */
+        /* 方案 C：默认深色主题金属渐变字，浅色三主题退回浮雕 B */
         .blessing-text {
             font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "苹方", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
-            color: var(--relief-ink);
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            background: linear-gradient(180deg, #ffffff 0%, #c9d6ff 42%, #7f92cf 52%, #eef0ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
             flex: 1;
             font-size: 17px;
             font-weight: 500;
             letter-spacing: .4px;
             word-break: break-word;
-            -webkit-text-stroke: .2px currentColor;
-            text-shadow:
-                -1px -1px 0 var(--relief-hi),
-                1px 1px 0 var(--relief-sh),
-                0 2px 3px var(--relief-far);
+            -webkit-text-stroke: 0;
+            text-shadow: none;
+            filter:
+                drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55))
+                drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.18));
         }
         html[data-theme="morning"] .blessing-text,
         html[data-theme="noon"] .blessing-text,
         html[data-theme="night"] .blessing-text {
-            color: transparent;
-            -webkit-text-fill-color: transparent;
-            -webkit-text-stroke: 0.6px rgba(0, 0, 0, 0.55);
+            color: var(--ink);
+            background: none;
+            -webkit-text-fill-color: currentColor;
+            filter: none;
             text-shadow:
-                0  1px 1px rgba(255, 255, 255, 0.90),
-                0 -1px 1px rgba(0, 0, 0, 0.18);
+                0 -1px 0 var(--relief-hi),
+                0  1px 1px var(--relief-sh),
+                0  2px 4px var(--relief-far);
         }
         .blessing-item.empty-item .blessing-text { color: var(--ink-3); background: none; -webkit-text-fill-color: currentColor; font-style: italic; font-weight: 400; letter-spacing: normal; -webkit-text-stroke: 0; text-shadow: none; filter: none; }
         .copy-status { font-size: 11px; color: var(--ink-3); min-width: 48px; text-align: right; text-shadow: var(--stroke), var(--engrave); }
